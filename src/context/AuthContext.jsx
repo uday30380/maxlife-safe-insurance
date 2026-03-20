@@ -4,11 +4,7 @@ import {
     signInWithEmailAndPassword,
     signOut,
     onAuthStateChanged,
-    updateProfile,
-    GoogleAuthProvider,
-    signInWithPopup,
-    signInWithRedirect,
-    getRedirectResult
+    updateProfile
 } from 'firebase/auth';
 import { auth, db } from '../services/firebaseConfig';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
@@ -32,7 +28,7 @@ export const AuthProvider = ({ children }) => {
                 email,
                 ...profileData,
                 createdAt: new Date().toISOString(),
-                onboardingComplete: true // Integrated into register
+                onboardingComplete: true
             };
 
             await setDoc(doc(db, "users", user.uid), fullProfile);
@@ -44,11 +40,6 @@ export const AuthProvider = ({ children }) => {
 
     const login = (email, password) => {
         return signInWithEmailAndPassword(auth, email, password);
-    };
-
-    const googleLogin = () => {
-        const provider = new GoogleAuthProvider();
-        return signInWithRedirect(auth, provider);
     };
 
     const logout = () => {
@@ -63,22 +54,12 @@ export const AuthProvider = ({ children }) => {
                     const docRef = doc(db, "users", user.uid);
                     let docSnap = await getDoc(docRef);
                     
-                    if (!docSnap.exists()) {
-                        // Create profile if missing (common for first-time Google logins)
-                        const newProfile = {
-                            uid: user.uid,
-                            name: user.displayName || 'User',
-                            email: user.email,
-                            createdAt: new Date().toISOString(),
-                            onboardingComplete: false
-                        };
-                        await setDoc(docRef, newProfile);
-                        setCurrentUser({ ...user, profileData: newProfile });
-                    } else {
+                    if (docSnap.exists()) {
                         setCurrentUser({ ...user, profileData: docSnap.data() });
+                    } else {
+                        setCurrentUser(user);
                     }
                 } catch (error) {
-                    // Fail gracefully but ensure user is still "logged in" even if profile fetch fails partially
                     setCurrentUser(user);
                 }
             } else {
@@ -94,7 +75,6 @@ export const AuthProvider = ({ children }) => {
         currentUser,
         signup,
         login,
-        googleLogin,
         logout,
         loading
     };

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Lock, ArrowRight, Loader2, Shield, AlertCircle, Chrome } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Loader2, Shield, AlertCircle } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -9,7 +9,7 @@ const Login = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const { login, googleLogin } = useAuth();
+    const { login } = useAuth();
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
@@ -27,17 +27,7 @@ const Login = () => {
         }
     };
 
-    const handleGoogleLogin = async () => {
-        try {
-            setIsSubmitting(true);
-            setError('');
-            await googleLogin();
-        } catch (err) {
-            setError('Google sign-in failed.');
-            console.error(err);
-            setIsSubmitting(false);
-        }
-    };
+
 
     return (
         <div className="min-h-screen w-full bg-[#fdfbf7] flex flex-col items-center justify-center p-4 relative overflow-hidden">
@@ -139,21 +129,7 @@ const Login = () => {
                         </motion.button>
                     </form>
 
-                    <div className="relative my-8">
-                        <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-200"></div></div>
-                        <div className="relative flex justify-center text-[10px] uppercase font-black"><span className="bg-white px-4 text-slate-400 tracking-[0.2em]">Or Secure Access</span></div>
-                    </div>
 
-                    <motion.button 
-                        onClick={handleGoogleLogin}
-                        whileHover={{ scale: 1.01, translateY: -2 }}
-                        whileTap={{ scale: 0.98 }}
-                        disabled={isSubmitting}
-                        className="w-full bg-white border-2 border-slate-100 py-3.5 rounded-2xl font-bold text-secondary flex items-center justify-center gap-3 hover:bg-slate-50 transition-all shadow-sm"
-                    >
-                        <Chrome className="w-5 h-5 text-secondary" />
-                        Continue with Google
-                    </motion.button>
                 </div>
 
                 <p className="text-center mt-8 text-slate-500 font-bold">
