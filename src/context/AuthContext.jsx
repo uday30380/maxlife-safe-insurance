@@ -6,7 +6,8 @@ import {
     onAuthStateChanged,
     updateProfile,
     GoogleAuthProvider,
-    signInWithPopup
+    signInWithRedirect,
+    getRedirectResult
 } from 'firebase/auth';
 import { auth, db } from '../services/firebaseConfig';
 import { doc, setDoc, getDoc, updateDoc } from 'firebase/firestore';
@@ -44,28 +45,9 @@ export const AuthProvider = ({ children }) => {
         return signInWithEmailAndPassword(auth, email, password);
     };
 
-    const googleLogin = async () => {
+    const googleLogin = () => {
         const provider = new GoogleAuthProvider();
-        try {
-            const result = await signInWithPopup(auth, provider);
-            const user = result.user;
-
-            const docRef = doc(db, "users", user.uid);
-            const docSnap = await getDoc(docRef);
-
-            if (!docSnap.exists()) {
-                await setDoc(doc(db, "users", user.uid), {
-                    uid: user.uid,
-                    name: user.displayName,
-                    email: user.email,
-                    createdAt: new Date().toISOString(),
-                    onboardingComplete: false // Needs additional info
-                });
-            }
-            return user;
-        } catch (error) {
-            throw error;
-        }
+        return signInWithRedirect(auth, provider);
     };
 
     const logout = () => {
@@ -73,6 +55,30 @@ export const AuthProvider = ({ children }) => {
     };
 
     useEffect(() => {
+        // Handle Redirect Result
+        const handleRedirect = async () => {
+            try {
+                const result = await getRedirectResult(auth);
+                if (result) {
+                    const user = result.user;
+                    const docRef = doc(db, "users", user.uid);
+                    const docSnap = await getDoc(docRef);
+                    if (!docSnap.exists()) {
+                        await setDoc(doc(db, "users", user.uid), {
+                            uid: user.uid,
+                            name: user.displayName,
+                            email: user.email,
+                            createdAt: new Date().toISOString(),
+                            onboardingComplete: false
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error("Error handling redirect result:", error);
+            }
+        };
+        handleRedirect();
+
         const unsubscribe = onAuthStateChanged(auth, async (user) => {
             setLoading(true);
             if (user) {

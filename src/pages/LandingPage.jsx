@@ -14,7 +14,8 @@ import {
   Star,
   Play,
   Menu,
-  X
+  X,
+  AlertCircle
 } from 'lucide-react';
 
 const LandingPage = () => {
@@ -363,6 +364,29 @@ const LandingPage = () => {
                         <Link to="/register" className="inline-flex justify-center items-center gap-2 bg-slate-900 text-white px-12 py-6 rounded-[2.5rem] font-black text-lg uppercase tracking-widest hover:bg-black hover:shadow-2xl hover:shadow-slate-900/30 transition-all hover:-translate-y-1 active:scale-95">
                             Create Your Policy <ChevronRight className="w-6 h-6" />
                         </Link>
+                    </motion.div>
+
+                    {/* Prototype Notice */}
+                    <motion.div 
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6 }}
+                        className="mt-16 p-6 md:p-8 bg-slate-900/5 backdrop-blur-sm border border-slate-200 rounded-[2.5rem] max-w-4xl mx-auto relative overflow-hidden group"
+                    >
+                        <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <Shield className="w-24 h-24 text-primary rotate-12" />
+                        </div>
+                        <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+                            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                                <AlertCircle className="w-8 h-8 text-primary" />
+                            </div>
+                            <div>
+                                <h3 className="text-sm font-black text-secondary uppercase tracking-[0.2em] mb-2">Notice: Phase 1 Prototype</h3>
+                                <p className="text-slate-600 font-medium leading-relaxed">
+                                    This application is a **functional prototype** for our upcoming project. By default, it operates with simulated data to demonstrate the core risk engine. Full integration and real-world features will be unveiled in **Phase 2**.
+                                </p>
+                            </div>
+                        </div>
                     </motion.div>
                 </div>
             </section>

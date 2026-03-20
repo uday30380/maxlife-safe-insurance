@@ -112,6 +112,21 @@ const Dashboard = () => {
                 )}
             </AnimatePresence>
 
+            {/* Prototype Banner */}
+            <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="mb-8 p-4 bg-slate-900 rounded-2xl text-white flex items-center justify-between gap-4 overflow-hidden relative border border-slate-800 shadow-2xl">
+                <div className="absolute right-0 bottom-0 opacity-10"><Shield className="w-32 h-32 rotate-12" /></div>
+                <div className="flex items-center gap-4 relative z-10">
+                    <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center"><AlertCircle className="w-5 h-5 text-orange-400" /></div>
+                    <div>
+                        <p className="text-xs font-black uppercase tracking-widest text-orange-400">Prototype Phase 1</p>
+                        <p className="text-[11px] text-slate-400 font-medium max-w-lg mt-0.5">Operating with simulated risk vectors. Real-time data sync scheduled for Phase 2.</p>
+                    </div>
+                </div>
+                <div className="hidden md:block">
+                    <button className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors tracking-widest">Phase 2 Roadmap</button>
+                </div>
+            </motion.div>
+
             <AnimatePresence mode="wait">
                 {!loading && (
                     <motion.div key="dashboard" variants={stagger} initial="hidden" animate="show" className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-6">

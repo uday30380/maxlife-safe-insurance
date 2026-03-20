@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, Mail, Lock, Phone, Briefcase, MapPin, IndianRupee, Clock, ArrowRight, Loader2, Shield, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { User, Mail, Lock, Phone, Briefcase, MapPin, IndianRupee, Clock, ArrowRight, Loader2, Shield, AlertCircle, CheckCircle2, Chrome } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -13,8 +13,20 @@ const Register = () => {
     });
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-    const { signup } = useAuth();
+    const { signup, googleLogin } = useAuth();
     const navigate = useNavigate();
+
+    const handleGoogleLogin = async () => {
+        try {
+            setLoading(true);
+            setError('');
+            await googleLogin();
+        } catch (err) {
+            setError('Google sign-up failed.');
+            console.error(err);
+            setLoading(false);
+        }
+    };
 
     const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
@@ -180,7 +192,7 @@ const Register = () => {
                             )}
                         </AnimatePresence>
 
-                        <div className="flex gap-4 mt-12">
+                        <div className="flex gap-4 mt-8">
                             {step > 1 && (
                                 <button type="button" onClick={() => setStep(step - 1)} className="flex-1 bg-slate-100 text-slate-600 py-4 rounded-2xl font-black text-lg hover:bg-slate-200 transition-all">Back</button>
                             )}
@@ -192,6 +204,27 @@ const Register = () => {
                                 )}
                             </motion.button>
                         </div>
+
+                        {step === 1 && (
+                            <>
+                                <div className="relative my-8">
+                                    <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-200"></div></div>
+                                    <div className="relative flex justify-center text-[10px] uppercase font-black"><span className="bg-white px-4 text-slate-400 tracking-[0.2em]">Or Quick Join</span></div>
+                                </div>
+
+                                <motion.button 
+                                    type="button"
+                                    onClick={handleGoogleLogin}
+                                    whileHover={{ scale: 1.01, translateY: -2 }}
+                                    whileTap={{ scale: 0.98 }}
+                                    disabled={loading}
+                                    className="w-full bg-white border-2 border-slate-100 py-3.5 rounded-2xl font-bold text-secondary flex items-center justify-center gap-3 hover:bg-slate-50 transition-all shadow-sm"
+                                >
+                                    <Chrome className="w-5 h-5 text-secondary" />
+                                    Sign up with Google
+                                </motion.button>
+                            </>
+                        )}
                     </form>
                 </div>
 

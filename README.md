@@ -7,9 +7,13 @@ Currently, two official plugins are available:
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
 - [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## React Compiler
+## Mēxlife Safe Insurance 🛡️
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> [!IMPORTANT]
+> **PROTOTYPE PHASE 1**: This application is a comprehensive functional prototype for our upcoming project. It operates with simulated risk data and default inputs to demonstrate the core architectural capabilities. Real-world features and live third-party integrations will be implemented in **Phase 2**.
+
+Mēxlife Safe is a next-generation "InsurTech" platform designed specifically for gig economy workers (Swiggy, Zomato, Uber, etc.).
+ To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
 ## Expanding the ESLint configuration
 
