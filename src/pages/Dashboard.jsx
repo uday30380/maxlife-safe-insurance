@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { IndianRupee, MapPin, User, Shield, AlertTriangle, TrendingUp, Activity, ChevronRight, Umbrella, Award, Plus, FileText, Phone, Settings, ArrowUpRight, ArrowDownRight, CheckCircle2, Loader2, Zap } from 'lucide-react';
+import { IndianRupee, MapPin, User, Shield, AlertTriangle, TrendingUp, Activity, ChevronRight, Umbrella, Award, Plus, FileText, Phone, Settings, ArrowUpRight, ArrowDownRight, CheckCircle2, Loader2, Zap, AlertCircle } from 'lucide-react';
 import { Line } from 'react-chartjs-2';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip as ChartTooltip, Legend, Filler } from 'chart.js';
 import { useAuth } from '../context/AuthContext';
