@@ -113,9 +113,14 @@ const Register = () => {
 
                     <AnimatePresence mode="wait">
                         {error && (
-                            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mb-8 p-4 bg-rose-50 border border-rose-100 rounded-2xl flex items-center gap-3 text-rose-600 text-sm font-bold">
-                                <AlertCircle className="w-5 h-5 shrink-0" />
-                                {error}
+                            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mb-8 p-4 bg-rose-50 border border-rose-100 rounded-2xl flex flex-col gap-2 text-rose-600 text-sm font-bold">
+                                <div className="flex items-center gap-3">
+                                    <AlertCircle className="w-5 h-5 shrink-0" />
+                                    {error}
+                                </div>
+                                {error.includes('already in use') && (
+                                    <Link to="/login" className="ml-8 text-xs underline hover:text-rose-700">Go to Sign In page</Link>
+                                )}
                             </motion.div>
                         )}
                     </AnimatePresence>
