@@ -12,19 +12,19 @@ const Register = () => {
         avgIncome: '700', hoursWorked: '8'
     });
     const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const { signup, googleLogin } = useAuth();
     const navigate = useNavigate();
 
     const handleGoogleLogin = async () => {
         try {
-            setLoading(true);
+            setIsSubmitting(true);
             setError('');
             await googleLogin();
         } catch (err) {
             setError('Google sign-up failed.');
             console.error(err);
-            setLoading(false);
+            setIsSubmitting(false);
         }
     };
 
@@ -39,7 +39,7 @@ const Register = () => {
 
         try {
             setError('');
-            setLoading(true);
+            setIsSubmitting(true);
             const { email, password, ...profileData } = formData;
             await signup(email, password, profileData);
             navigate('/dashboard');
@@ -47,7 +47,7 @@ const Register = () => {
             setError(err.message || 'Failed to create account.');
             console.error(err);
         } finally {
-            setLoading(false);
+            setIsSubmitting(false);
         }
     };
 
@@ -196,8 +196,8 @@ const Register = () => {
                             {step > 1 && (
                                 <button type="button" onClick={() => setStep(step - 1)} className="flex-1 bg-slate-100 text-slate-600 py-4 rounded-2xl font-black text-lg hover:bg-slate-200 transition-all">Back</button>
                             )}
-                            <motion.button whileHover={{ scale: 1.01, translateY: -2 }} whileTap={{ scale: 0.98 }} disabled={loading} type="submit" className={`flex-[2] bg-primary text-white py-4 rounded-2xl font-black text-lg shadow-xl shadow-orange-500/20 flex items-center justify-center gap-3 transition-all ${loading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-orange-600'}`}>
-                                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : (
+                            <motion.button whileHover={{ scale: 1.01, translateY: -2 }} whileTap={{ scale: 0.98 }} disabled={isSubmitting} type="submit" className={`flex-[2] bg-primary text-white py-4 rounded-2xl font-black text-lg shadow-xl shadow-orange-500/20 flex items-center justify-center gap-3 transition-all ${isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:bg-orange-600'}`}>
+                                {isSubmitting ? <Loader2 className="w-6 h-6 animate-spin" /> : (
                                     <>
                                         {step === 3 ? "Complete Registration" : "Continue"} <ArrowRight className="w-5 h-5" />
                                     </>
@@ -217,7 +217,7 @@ const Register = () => {
                                     onClick={handleGoogleLogin}
                                     whileHover={{ scale: 1.01, translateY: -2 }}
                                     whileTap={{ scale: 0.98 }}
-                                    disabled={loading}
+                                    disabled={isSubmitting}
                                     className="w-full bg-white border-2 border-slate-100 py-3.5 rounded-2xl font-bold text-secondary flex items-center justify-center gap-3 hover:bg-slate-50 transition-all shadow-sm"
                                 >
                                     <Chrome className="w-5 h-5 text-secondary" />

@@ -8,7 +8,7 @@ const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const { login, googleLogin } = useAuth();
     const navigate = useNavigate();
 
@@ -16,26 +16,26 @@ const Login = () => {
         e.preventDefault();
         try {
             setError('');
-            setLoading(true);
+            setIsSubmitting(true);
             await login(email, password);
             navigate('/dashboard');
         } catch (err) {
             setError('Failed to sign in. Please check your credentials.');
             console.error(err);
         } finally {
-            setLoading(false);
+            setIsSubmitting(false);
         }
     };
 
     const handleGoogleLogin = async () => {
         try {
-            setLoading(true);
+            setIsSubmitting(true);
             setError('');
             await googleLogin();
         } catch (err) {
             setError('Google sign-in failed.');
             console.error(err);
-            setLoading(false);
+            setIsSubmitting(false);
         }
     };
 
@@ -127,11 +127,11 @@ const Login = () => {
                         <motion.button 
                             whileHover={{ scale: 1.01, translateY: -2 }}
                             whileTap={{ scale: 0.98 }}
-                            disabled={loading}
+                            disabled={isSubmitting}
                             type="submit" 
-                            className={`w-full bg-primary text-white py-4 rounded-2xl font-black text-lg shadow-xl shadow-orange-500/20 flex items-center justify-center gap-3 group transition-all ${loading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-orange-600'}`}
+                            className={`w-full bg-primary text-white py-4 rounded-2xl font-black text-lg shadow-xl shadow-orange-500/20 flex items-center justify-center gap-3 group transition-all ${isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:bg-orange-600'}`}
                         >
-                            {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : (
+                            {isSubmitting ? <Loader2 className="w-6 h-6 animate-spin" /> : (
                                 <>
                                     Sign In <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                 </>
@@ -148,7 +148,7 @@ const Login = () => {
                         onClick={handleGoogleLogin}
                         whileHover={{ scale: 1.01, translateY: -2 }}
                         whileTap={{ scale: 0.98 }}
-                        disabled={loading}
+                        disabled={isSubmitting}
                         className="w-full bg-white border-2 border-slate-100 py-3.5 rounded-2xl font-bold text-secondary flex items-center justify-center gap-3 hover:bg-slate-50 transition-all shadow-sm"
                     >
                         <Chrome className="w-5 h-5 text-secondary" />
