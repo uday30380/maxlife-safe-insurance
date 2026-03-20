@@ -46,36 +46,9 @@ export const AuthProvider = ({ children }) => {
         return signInWithEmailAndPassword(auth, email, password);
     };
 
-    const googleLogin = async () => {
+    const googleLogin = () => {
         const provider = new GoogleAuthProvider();
-        try {
-            const result = await signInWithPopup(auth, provider);
-            const user = result.user;
-            const docRef = doc(db, "users", user.uid);
-            const docSnap = await getDoc(docRef);
-            
-            if (!docSnap.exists()) {
-                const newProfile = {
-                    uid: user.uid,
-                    name: user.displayName,
-                    email: user.email,
-                    createdAt: new Date().toISOString(),
-                    onboardingComplete: false
-                };
-                await setDoc(docRef, newProfile);
-                setCurrentUser({ ...user, profileData: newProfile });
-            } else {
-                setCurrentUser({ ...user, profileData: docSnap.data() });
-            }
-            return user;
-        } catch (error) {
-            console.error("Popup login error:", error);
-            // Fallback to redirect if popup is blocked
-            if (error.code === 'auth/popup-blocked') {
-                return signInWithRedirect(auth, provider);
-            }
-            throw error;
-        }
+        return signInWithRedirect(auth, provider);
     };
 
     const logout = () => {
@@ -83,45 +56,29 @@ export const AuthProvider = ({ children }) => {
     };
 
     useEffect(() => {
-        // Handle Redirect Result
-        const handleRedirect = async () => {
-            try {
-                const result = await getRedirectResult(auth);
-                if (result) {
-                    const user = result.user;
-                    const docRef = doc(db, "users", user.uid);
-                    const docSnap = await getDoc(docRef);
-                    if (!docSnap.exists()) {
-                        await setDoc(doc(db, "users", user.uid), {
-                            uid: user.uid,
-                            name: user.displayName,
-                            email: user.email,
-                            createdAt: new Date().toISOString(),
-                            onboardingComplete: false
-                        });
-                    }
-                }
-            } catch (error) {
-                console.error("Error handling redirect result:", error);
-            }
-        };
-        handleRedirect();
-
         const unsubscribe = onAuthStateChanged(auth, async (user) => {
             setLoading(true);
             if (user) {
                 try {
                     const docRef = doc(db, "users", user.uid);
-                    const docSnap = await getDoc(docRef);
-                    if (docSnap.exists()) {
-                        const data = docSnap.data();
-                        setCurrentUser({ ...user, profileData: data });
+                    let docSnap = await getDoc(docRef);
+                    
+                    if (!docSnap.exists()) {
+                        // Create profile if missing (common for first-time Google logins)
+                        const newProfile = {
+                            uid: user.uid,
+                            name: user.displayName || 'User',
+                            email: user.email,
+                            createdAt: new Date().toISOString(),
+                            onboardingComplete: false
+                        };
+                        await setDoc(docRef, newProfile);
+                        setCurrentUser({ ...user, profileData: newProfile });
                     } else {
-                        // If doc doesn't exist yet, we might be in the middle of a redirect handle or first-time popup
-                        setCurrentUser(user);
+                        setCurrentUser({ ...user, profileData: docSnap.data() });
                     }
                 } catch (error) {
-                    console.error("Error fetching user data:", error);
+                    // Fail gracefully but ensure user is still "logged in" even if profile fetch fails partially
                     setCurrentUser(user);
                 }
             } else {
