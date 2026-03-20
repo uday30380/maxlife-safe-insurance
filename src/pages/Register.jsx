@@ -16,8 +16,6 @@ const Register = () => {
     const { signup } = useAuth();
     const navigate = useNavigate();
 
-
-
     const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
     const handleSubmit = async (e) => {
@@ -41,10 +39,6 @@ const Register = () => {
                 userFriendlyMessage = err.message;
             }
             setError(userFriendlyMessage);
-            // Only log if it's NOT a common/handled error
-            if (err.code !== 'auth/email-already-in-use') {
-                console.error(err);
-            }
         } finally {
             setIsSubmitting(false);
         }
@@ -208,8 +202,6 @@ const Register = () => {
                                 )}
                             </motion.button>
                         </div>
-
-
                     </form>
                 </div>
 

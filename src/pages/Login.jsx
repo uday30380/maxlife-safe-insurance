@@ -20,8 +20,7 @@ const Login = () => {
             await login(email, password);
             navigate('/dashboard');
         } catch (err) {
-            setError('Failed to sign in. Please check your credentials.');
-            console.error(err);
+            setError('Invalid email or password. If you previously used Google, please create a new account.');
         } finally {
             setIsSubmitting(false);
         }
