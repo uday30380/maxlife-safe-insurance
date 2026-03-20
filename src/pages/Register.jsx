@@ -44,7 +44,13 @@ const Register = () => {
             await signup(email, password, profileData);
             navigate('/dashboard');
         } catch (err) {
-            setError(err.message || 'Failed to create account.');
+            let userFriendlyMessage = 'Failed to create account.';
+            if (err.code === 'auth/email-already-in-use') {
+                userFriendlyMessage = 'This email is already in use. Try signing in instead.';
+            } else if (err.message) {
+                userFriendlyMessage = err.message;
+            }
+            setError(userFriendlyMessage);
             console.error(err);
         } finally {
             setIsSubmitting(false);
