@@ -20,10 +20,7 @@ const Navbar = () => {
         }
     }
 
-    // Close menu when route changes
-    useEffect(() => {
-        setIsMobileMenuOpen(false);
-    }, [location]);
+
 
     const menuItems = [
         { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
@@ -159,6 +156,7 @@ const Navbar = () => {
                                     <Link
                                         key={item.path}
                                         to={item.path}
+                                        onClick={() => setIsMobileMenuOpen(false)}
                                         className={`flex items-center gap-4 px-4 py-4 rounded-2xl font-bold text-sm transition-all ${location.pathname === item.path ? 'bg-slate-900 text-white shadow-xl shadow-slate-900/10' : 'text-slate-500 hover:bg-slate-50'}`}
                                     >
                                         <item.icon className="w-5 h-5" />
@@ -189,8 +187,8 @@ const Navbar = () => {
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-2 gap-3">
-                                        <Link to="/login" className="flex items-center justify-center py-4 bg-slate-50 text-slate-900 rounded-2xl font-black text-xs uppercase tracking-widest">Log In</Link>
-                                        <Link to="/register" className="flex items-center justify-center py-4 bg-primary text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-orange-500/20">Join</Link>
+                                        <Link to="/login" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center justify-center py-4 bg-slate-50 text-slate-900 rounded-2xl font-black text-xs uppercase tracking-widest">Log In</Link>
+                                        <Link to="/register" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center justify-center py-4 bg-primary text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-orange-500/20">Join</Link>
                                     </div>
                                 )}
                             </div>

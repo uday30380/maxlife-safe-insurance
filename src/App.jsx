@@ -21,8 +21,10 @@ const RequireAuth = ({ children }) => {
     return <Navigate to="/login" replace />;
   }
   
-  // If user is logged in but profile is missing critical info (e.g. from Google Login without setup)
-  if (currentUser.profileData && !currentUser.profileData.onboardingComplete) {
+  // If user is logged in but profile is missing or incomplete (e.g. from Google Login without setup)
+  const isProfileIncomplete = !currentUser.profileData || !currentUser.profileData.onboardingComplete;
+  
+  if (isProfileIncomplete) {
     const isOnboardingPage = window.location.pathname === '/onboarding';
     if (!isOnboardingPage) {
       return <Navigate to="/onboarding" replace />;

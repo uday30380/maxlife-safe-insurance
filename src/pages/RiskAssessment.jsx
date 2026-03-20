@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Activity, CloudRain, Wind, ShieldAlert, ChevronRight, Zap, Target, Thermometer, Gauge, RefreshCw } from 'lucide-react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
@@ -43,7 +43,7 @@ const RiskAssessment = () => {
     const [loading, setLoading] = useState(true);
     const [riskData, setRiskData] = useState({ weather: null, aqi: null, aiAnalysis: null, aiScore: 72 });
 
-    const fetchAll = async () => {
+    const fetchAll = useCallback(async () => {
         setLoading(true);
         try {
             const [weatherData, aqiData, aiData] = await Promise.all([
@@ -67,9 +67,9 @@ const RiskAssessment = () => {
             }
         } catch (e) { console.error(e); }
         finally { setLoading(false); }
-    };
+    }, [city, currentUser, state]);
 
-    useEffect(() => { fetchAll(); }, [city]);
+    useEffect(() => { fetchAll(); }, [fetchAll]);
 
     const weatherScore = riskData.weather?.riskLevel === 'High' ? 40 : 12;
     const aqiScore = riskData.aqi?.riskLevel === 'Poor' ? 30 : 10;

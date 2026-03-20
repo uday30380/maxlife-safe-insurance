@@ -32,6 +32,7 @@ const Login = () => {
             setIsSubmitting(true);
             setError('');
             await googleLogin();
+            navigate('/dashboard');
         } catch (err) {
             setError('Google sign-in failed.');
             console.error(err);
