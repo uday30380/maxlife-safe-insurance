@@ -22,8 +22,10 @@ const Register = () => {
             setError('');
             await googleLogin();
         } catch (err) {
-            setError('Google sign-up failed.');
-            console.error(err);
+            setError('Google sign-up failed. Please check if pop-ups are blocked.');
+            if (err.code !== 'auth/popup-closed-by-user') {
+                console.error(err);
+            }
             setIsSubmitting(false);
         }
     };
@@ -51,7 +53,10 @@ const Register = () => {
                 userFriendlyMessage = err.message;
             }
             setError(userFriendlyMessage);
-            console.error(err);
+            // Only log if it's NOT a common/handled error
+            if (err.code !== 'auth/email-already-in-use') {
+                console.error(err);
+            }
         } finally {
             setIsSubmitting(false);
         }
