@@ -54,6 +54,13 @@ const Login = () => {
                 animate={{ opacity: 1, y: 0 }} 
                 className="w-full max-w-md z-10"
             >
+                <Link to="/" className="inline-flex items-center gap-2 text-slate-400 hover:text-primary transition-colors mb-8 font-black text-[10px] uppercase tracking-[0.2em] group">
+                    <div className="p-2 rounded-xl bg-white shadow-sm border border-slate-100 group-hover:border-primary/20 transition-all">
+                        <ArrowRight className="w-4 h-4 rotate-180" />
+                    </div>
+                    Back to Home
+                </Link>
+
                 <div className="text-center mb-8">
                     <motion.div 
                         initial={{ scale: 0.8 }} 

@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
   Shield, 
@@ -12,10 +12,14 @@ import {
   Smartphone,
   ArrowRight,
   Star,
-  Play
+  Play,
+  Menu,
+  X
 } from 'lucide-react';
 
 const LandingPage = () => {
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
@@ -39,12 +43,12 @@ const LandingPage = () => {
         <div className="min-h-screen bg-[#fafafa] overflow-hidden font-sans selection:bg-orange-200">
             {/* Navigation */}
             <nav className="fixed w-full z-50 bg-white/70 backdrop-blur-xl border-b border-slate-100 transition-all duration-300">
-                <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
                     <div className="flex items-center gap-2 group cursor-pointer">
                         <div className="bg-slate-900 p-2.5 rounded-xl text-white shadow-xl shadow-slate-900/10 group-hover:scale-105 transition-transform duration-500">
-                            <Shield className="w-6 h-6" />
+                            <Shield className="w-5 h-5 sm:w-6 sm:h-6" />
                         </div>
-                        <div className="font-black text-2xl tracking-tighter text-slate-900 flex items-center">
+                        <div className="font-black text-xl sm:text-2xl tracking-tighter text-slate-900 flex items-center">
                             Mēx<span className="text-primary">life</span>
                             <span className="text-slate-400 font-bold text-[10px] uppercase ml-2 leading-tight border-l-2 border-slate-100 pl-2 tracking-widest hidden sm:block">Safe<br />Insurance</span>
                         </div>
@@ -52,21 +56,56 @@ const LandingPage = () => {
 
                     <div className="hidden md:flex items-center gap-10">
                         {['Features', 'Pricing', 'Testimonials', 'FAQ'].map((item) => (
-                            <a key={item} href={`#${item.toLowerCase()}`} className="text-xs font-black text-slate-400 hover:text-slate-900 uppercase tracking-widest transition-colors">
+                            <a key={item} href={`#${item.toLowerCase()}`} className="text-[10px] font-black text-slate-400 hover:text-slate-900 uppercase tracking-[0.2em] transition-colors">
                                 {item}
                             </a>
                         ))}
                     </div>
 
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2 sm:gap-4">
                         <Link to="/login" className="text-sm font-bold text-slate-500 hover:text-slate-900 px-4 py-2 transition-colors lg:block hidden">
                             Sign In
                         </Link>
-                        <Link to="/register" className="bg-slate-900 hover:bg-black text-white px-6 py-3 rounded-2xl text-sm font-black shadow-[0_10px_30px_-10px_rgba(15,23,42,0.3)] transition-all hover:-translate-y-0.5 active:scale-95">
+                        <Link to="/register" className="bg-slate-900 hover:bg-black text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-black shadow-xl transition-all hover:-translate-y-0.5 active:scale-95">
                             Get Covered
                         </Link>
+                        <button 
+                            onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            className="md:hidden p-2 text-slate-900 bg-slate-50 rounded-xl"
+                        >
+                            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                        </button>
                     </div>
                 </div>
+
+                {/* Mobile Menu Overlay */}
+                <AnimatePresence>
+                    {isMenuOpen && (
+                        <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="md:hidden bg-white border-b border-slate-100 overflow-hidden"
+                        >
+                            <div className="p-6 space-y-4">
+                                {['Features', 'Pricing', 'Testimonials', 'FAQ'].map((item) => (
+                                    <a 
+                                        key={item} 
+                                        href={`#${item.toLowerCase()}`} 
+                                        onClick={() => setIsMenuOpen(false)}
+                                        className="block text-sm font-black text-slate-500 hover:text-primary uppercase tracking-widest"
+                                    >
+                                        {item}
+                                    </a>
+                                ))}
+                                <div className="pt-4 border-t border-slate-50 flex flex-col gap-3">
+                                    <Link to="/login" className="w-full py-4 text-center text-sm font-black text-slate-900 bg-slate-50 rounded-2xl">Sign In</Link>
+                                    <Link to="/register" className="w-full py-4 text-center text-sm font-black text-white bg-primary rounded-2xl shadow-lg shadow-orange-500/20">Get Covered</Link>
+                                </div>
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </nav>
 
             {/* Hero Section */}

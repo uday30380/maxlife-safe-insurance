@@ -70,6 +70,13 @@ const Register = () => {
             </div>
 
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-2xl z-10">
+                <Link to="/" className="inline-flex items-center gap-2 text-slate-400 hover:text-primary transition-colors mb-8 font-black text-[10px] uppercase tracking-[0.2em] group">
+                    <div className="p-2 rounded-xl bg-white shadow-sm border border-slate-100 group-hover:border-primary/20 transition-all">
+                        <ArrowRight className="w-4 h-4 rotate-180" />
+                    </div>
+                    Back to Home
+                </Link>
+
                 <div className="text-center mb-8">
                     <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} className="inline-flex p-3 bg-secondary rounded-2xl text-white shadow-xl shadow-blue-900/10 mb-4">
                         <Shield className="w-8 h-8" />
